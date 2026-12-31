@@ -1,0 +1,42 @@
+[package]
+name = "ldap-server"
+# Placeholder: the real version comes from the release tag (see the release
+# workflow and the Homebrew formula). Don't bump this by hand.
+version = "0.0.0-dev"
+edition = "2024"
+rust-version = "1.88"
+description = "An LDAPv3 server with certificate and SSH-key authentication and change notifications."
+license = "GPL-3.0-only"
+repository = "https://github.com/ericwb/ldap-server"
+
+[dependencies]
+anyhow = "1"
+argon2 = "0.5"
+base64 = "0.22"
+bytes = "1"
+clap = { version = "4.5", features = ["derive"] }
+postcard = { version = "1", features = ["alloc"] }
+rand = "0.8"
+redb = "2"
+rustls = { version = "0.23", default-features = false, features = ["aws-lc-rs", "prefer-post-quantum", "std", "tls12", "logging"] }
+serde = { version = "1", features = ["derive"] }
+sha1 = "0.10"
+sha2 = "0.10"
+ssh-key = { version = "0.6", features = ["std", "ed25519", "rsa", "p256", "p384"] }
+tokio = { version = "1", features = ["rt-multi-thread", "net", "io-util", "macros", "sync", "time", "signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["aws-lc-rs", "tls12"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+uuid = { version = "1", features = ["v4"] }
+x509-parser = "0.16"
+
+[dev-dependencies]
+clap_mangen = "0.3"
+rcgen = "0.13"
+tempfile = "3"
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

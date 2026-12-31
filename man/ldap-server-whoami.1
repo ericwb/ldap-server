@@ -1,0 +1,40 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ldap-server-whoami 1  "whoami " 
+.SH NAME
+ldap\-server\-whoami \- Show the identity the server sees after binding
+.SH SYNOPSIS
+\fBldap\-server whoami\fR [\fB\-\-starttls\fR] [\fB\-\-ca\fR] [\fB\-D\fR|\fB\-\-bind\-dn\fR] [\fB\-\-password\-file\fR] [\fB\-\-cert\fR] [\fB\-\-key\fR] [\fB\-\-ssh\-identity\fR] [\fB\-\-ssh\-key\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fB\-H\fR|\fB\-\-url\fR> 
+.SH DESCRIPTION
+Show the identity the server sees after binding
+.SH OPTIONS
+.TP
+\fB\-H\fR, \fB\-\-url\fR \fI<URL>\fR
+ldap://host[:port] or ldaps://host[:port]
+.TP
+\fB\-\-starttls\fR
+Upgrade an ldap:// connection with StartTLS
+.TP
+\fB\-\-ca\fR \fI<CA>\fR
+PEM file of CA certificates the server certificate must chain to
+.TP
+\fB\-D\fR, \fB\-\-bind\-dn\fR \fI<BIND_DN>\fR
+Simple bind DN (password is read from \-\-password\-file or stdin)
+.TP
+\fB\-\-password\-file\fR \fI<PASSWORD_FILE>\fR
+
+.TP
+\fB\-\-cert\fR \fI<CERT>\fR
+TLS client certificate and key (PEM): bind with SASL EXTERNAL
+.TP
+\fB\-\-key\fR \fI<KEY>\fR
+
+.TP
+\fB\-\-ssh\-identity\fR \fI<SSH_IDENTITY>\fR
+Bind with an SSH key (X\-SSHSIG) as this identity: u:<uid> or dn:<DN>
+.TP
+\fB\-\-ssh\-key\fR \fI<SSH_KEY>\fR
+Unencrypted OpenSSH private key file for \-\-ssh\-identity
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help

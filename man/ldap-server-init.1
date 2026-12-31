@@ -1,0 +1,19 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ldap-server-init 1  "init " 
+.SH NAME
+ldap\-server\-init \- Create the suffix entries and an administrator entry in an empty directory. The admin password is read from stdin
+.SH SYNOPSIS
+\fBldap\-server init\fR [\fB\-c\fR|\fB\-\-config\fR] [\fB\-\-admin\-dn\fR] [\fB\-h\fR|\fB\-\-help\fR] 
+.SH DESCRIPTION
+Create the suffix entries and an administrator entry in an empty directory. The admin password is read from stdin
+.SH OPTIONS
+.TP
+\fB\-c\fR, \fB\-\-config\fR \fI<CONFIG>\fR [default: ldap\-server.toml]
+
+.TP
+\fB\-\-admin\-dn\fR \fI<ADMIN_DN>\fR
+Administrator DN (default: cn=admin,<first suffix>)
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help

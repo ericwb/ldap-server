@@ -1,0 +1,68 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ldap-server-search 1  "search " 
+.SH NAME
+ldap\-server\-search \- Search, optionally staying connected to stream changes
+.SH SYNOPSIS
+\fBldap\-server search\fR [\fB\-\-starttls\fR] [\fB\-\-ca\fR] [\fB\-D\fR|\fB\-\-bind\-dn\fR] [\fB\-\-password\-file\fR] [\fB\-\-cert\fR] [\fB\-\-key\fR] [\fB\-\-ssh\-identity\fR] [\fB\-\-ssh\-key\fR] [\fB\-s\fR|\fB\-\-scope\fR] [\fB\-\-persist\fR] [\fB\-\-changes\-only\fR] [\fB\-h\fR|\fB\-\-help\fR] <\fB\-H\fR|\fB\-\-url\fR> <\fB\-b\fR|\fB\-\-base\fR> [\fIFILTER\fR] [\fIATTRS\fR] 
+.SH DESCRIPTION
+Search, optionally staying connected to stream changes
+.SH OPTIONS
+.TP
+\fB\-H\fR, \fB\-\-url\fR \fI<URL>\fR
+ldap://host[:port] or ldaps://host[:port]
+.TP
+\fB\-\-starttls\fR
+Upgrade an ldap:// connection with StartTLS
+.TP
+\fB\-\-ca\fR \fI<CA>\fR
+PEM file of CA certificates the server certificate must chain to
+.TP
+\fB\-D\fR, \fB\-\-bind\-dn\fR \fI<BIND_DN>\fR
+Simple bind DN (password is read from \-\-password\-file or stdin)
+.TP
+\fB\-\-password\-file\fR \fI<PASSWORD_FILE>\fR
+
+.TP
+\fB\-\-cert\fR \fI<CERT>\fR
+TLS client certificate and key (PEM): bind with SASL EXTERNAL
+.TP
+\fB\-\-key\fR \fI<KEY>\fR
+
+.TP
+\fB\-\-ssh\-identity\fR \fI<SSH_IDENTITY>\fR
+Bind with an SSH key (X\-SSHSIG) as this identity: u:<uid> or dn:<DN>
+.TP
+\fB\-\-ssh\-key\fR \fI<SSH_KEY>\fR
+Unencrypted OpenSSH private key file for \-\-ssh\-identity
+.TP
+\fB\-b\fR, \fB\-\-base\fR \fI<BASE>\fR
+
+.TP
+\fB\-s\fR, \fB\-\-scope\fR \fI<SCOPE>\fR [default: sub]
+
+.br
+\fIPossible values:\fR
+.RS 14
+.IP \(bu 2
+base
+.IP \(bu 2
+one
+.IP \(bu 2
+sub
+.RE
+.TP
+\fB\-\-persist\fR
+Keep the search open and print changes as they happen (persistent search)
+.TP
+\fB\-\-changes\-only\fR
+With \-\-persist: skip the initial results, report changes only
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.TP
+[\fIFILTER\fR] [default: (objectClass=*)]
+
+.TP
+[\fIATTRS\fR]
+

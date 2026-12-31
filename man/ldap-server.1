@@ -1,0 +1,32 @@
+.ie \n(.g .ds Aq \(aq
+.el .ds Aq '
+.TH ldap-server 1  "ldap-server " 
+.SH NAME
+ldap\-server \- An LDAPv3 server with certificate and SSH\-key authentication and change notifications.
+.SH SYNOPSIS
+\fBldap\-server\fR [\fB\-h\fR|\fB\-\-help\fR] <\fIsubcommands\fR>
+.SH DESCRIPTION
+An LDAPv3 server with certificate and SSH\-key authentication and change notifications.
+.SH OPTIONS
+.TP
+\fB\-h\fR, \fB\-\-help\fR
+Print help
+.SH SUBCOMMANDS
+.TP
+ldap\-server\-serve(1)
+Run the server
+.TP
+ldap\-server\-init(1)
+Create the suffix entries and an administrator entry in an empty directory. The admin password is read from stdin
+.TP
+ldap\-server\-import(1)
+Load LDIF entries directly into the database (server stopped)
+.TP
+ldap\-server\-hash\-password(1)
+Hash a password read from stdin, for use as a userPassword value
+.TP
+ldap\-server\-whoami(1)
+Show the identity the server sees after binding
+.TP
+ldap\-server\-search(1)
+Search, optionally staying connected to stream changes

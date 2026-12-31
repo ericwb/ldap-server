@@ -1,0 +1,60 @@
+# Example configuration. Copy to ldap-server.toml and adjust.
+# Relative paths are resolved against the directory holding this file.
+
+# Naming contexts this server holds.
+suffixes = ["dc=example,dc=com"]
+
+# Where the database file (directory.redb) lives.
+data_dir = "data"
+
+[listen]
+# Plain LDAP; clients upgrade with StartTLS. Omit to disable.
+ldap = "0.0.0.0:389"
+# LDAP over TLS. Omit to disable.
+ldaps = "0.0.0.0:636"
+
+[tls]
+cert = "server.pem" # certificate chain, leaf first
+key = "server.key"
+
+# Client certificates (SASL EXTERNAL):
+#   "none"   - not requested (default)
+#   "ca"     - must chain to client_ca
+#   "pinned" - any certificate is accepted by TLS, but it only authenticates
+#              if it is stored in an entry's userCertificate attribute.
+#              No CA needed: users enroll self-signed certificates.
+client_auth = "ca"
+client_ca = "client-ca.pem"
+
+# With client_auth = "ca", which entry a certificate authenticates as:
+#   "subject-dn"  - the entry named by the certificate's subject (default)
+#   "certificate" - the entry whose userCertificate holds this certificate
+# external_identity = "subject-dn"
+
+[auth]
+# Offer the X-SSHSIG mechanism (SSH keys from the sshPublicKey attribute).
+sshsig = true
+# Attribute matched by "u:<name>" identities in X-SSHSIG.
+uid_attribute = "uid"
+# Allow password and SSH-key binds without TLS. Leave off outside of testing:
+# passwords would cross the network in clear, and SSH-key binds would lose
+# their channel binding.
+allow_insecure_bind = false
+
+[access]
+# Full read/write access.
+admins = ["cn=admin,dc=example,dc=com"]
+# Optionally, members of this group are administrators too.
+# admin_group = "cn=admins,ou=groups,dc=example,dc=com"
+# Let clients search without binding (the root DSE is always readable).
+anonymous_read = false
+# What users may change on their own entry.
+self_write = ["userPassword", "sshPublicKey", "userCertificate"]
+
+[limits]
+size_limit = 1000        # entries per search for non-admins; 0 = unlimited
+time_limit_secs = 60     # 0 = unlimited
+max_message_bytes = 4194304
+idle_timeout_secs = 900  # 0 = never; persistent searches are exempt
+max_connections = 1024
+max_persistent_searches_per_connection = 8
